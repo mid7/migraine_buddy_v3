@@ -9,6 +9,7 @@ from plot_features import plot_features
 from plot_history import plot_history
 from plot_forecast import plot_forecast
 from plot_selection import plot_selection
+from plot_pressure import plot_pressure
 from plot_pca import plot_pca
 from model import collect, update, forecast
 import asyncio
@@ -86,6 +87,12 @@ async def features(interaction: discord.Interaction):
     plot_pca()
     await interaction.followup.send(file=discord.File("images/pca.jpg"))
 
+
+@bot.tree.command(name="pressure", description="Send the pressure plot", guild=guild)
+async def features(interaction: discord.Interaction):
+    await interaction.response.defer()
+    plot_pressure()
+    await interaction.followup.send(file=discord.File("images/pressure.jpg"))
 
 bot.run(token)
 

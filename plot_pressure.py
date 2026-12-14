@@ -17,9 +17,11 @@ def plot_pressure():
 
     fig, ax = plt.subplots()
     ax.plot(x, y)
+    plt.ylabel("hPa")
     plt.title("Pressure Data From DPS310")
     plt.savefig("images/pressure.jpg", format="jpg", dpi=300, bbox_inches="tight")
 
 
 if __name__ == "__main__":
     plot_pressure()
+
