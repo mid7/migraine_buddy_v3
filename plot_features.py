@@ -6,7 +6,7 @@ from utilities import p_load
 
 
 def plot_features():
-    importance = p_load("model.p").feature_importances_
+    importance = p_load("data/model.p").feature_importances_
     feature_names = ['Wind', 'Temperature', 'Pressure', 'Humidity', 'Dew Point', 'UVI', 'Clouds', 'Visibility', 'Date']
     plt.pie(importance, labels=feature_names, autopct="%1.1f%%")
     plt.title("Random Forest Feature Importance")

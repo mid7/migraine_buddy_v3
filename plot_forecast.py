@@ -14,7 +14,7 @@ from matplotlib.ticker import LinearLocator
 
 
 def plot_forecast():
-    data = p_load("forecast.p")
+    data = p_load("data/forecast.p")
     dpdt = abs(np.gradient([data[ts]["Pressure"] for ts in data], list(range(len(data)))))
     x = [dt.fromtimestamp(ts) for ts in data]
     fig, axs = plt.subplots(3, figsize=(6, 12))

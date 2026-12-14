@@ -16,5 +16,5 @@ def p_save(filename, data):
 
 
 if __name__ == "__main__":
-    print(p_load("data.p"))
+    print(p_load("data/data.p"))
 

@@ -8,6 +8,8 @@ from dotenv import load_dotenv
 from plot_features import plot_features
 from plot_history import plot_history
 from plot_forecast import plot_forecast
+from plot_selection import plot_selection
+from plot_pca import plot_pca
 from model import collect, update, forecast
 import asyncio
 
@@ -69,6 +71,20 @@ async def collect_command(interaction: discord.Interaction, status: str):
     await interaction.response.defer()
     await asyncio.to_thread(collect, status)
     await interaction.followup.send(f"Status recorded as {status}.")
+
+
+@bot.tree.command(name="selection", description="Send the model selection plot", guild=guild)
+async def features(interaction: discord.Interaction):
+    await interaction.response.defer()
+    plot_selection()
+    await interaction.followup.send(file=discord.File("images/selection.jpg"))
+
+
+@bot.tree.command(name="pca", description="Send the pca plot", guild=guild)
+async def features(interaction: discord.Interaction):
+    await interaction.response.defer()
+    plot_pca()
+    await interaction.followup.send(file=discord.File("images/pca.jpg"))
 
 
 bot.run(token)

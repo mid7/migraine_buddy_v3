@@ -10,7 +10,7 @@ from utilities import p_load
 
 def plot_history():
     """Begin by reformatting the data to years/months/days"""
-    data = p_load("data.p")
+    data = p_load("data/data.p")
     migraine_severity = {}
     for key, value in data.items():
         severity = value["Migraine Status"]

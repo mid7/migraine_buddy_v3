@@ -22,7 +22,7 @@ ONE_CALL = f"https://api.openweathermap.org/data/3.0/onecall?lat={LAT}&lon={LON}
 def collect(status):
     """This function collects the current weather data and saves it along with the current migraine status"""
     status = int(status)
-    data = p_load("data.p")
+    data = p_load("data/data.p")
     print("Requesting weather data...")
     one_call = requests.get(ONE_CALL).json()
     data[int(dt.now().timestamp())] = {
@@ -36,12 +36,12 @@ def collect(status):
         "Clouds": one_call["current"]["clouds"],
         "Visibility": one_call["current"].setdefault("visibility", 10000) // 100,
     }
-    p_save("data.p", data)
+    p_save("data/data.p", data)
 
 
 def update():
     """This function trains a random forest regressor on the data"""
-    data = p_load("data.p")
+    data = p_load("data/data.p")
     target = "Migraine Status"
     x = []
     y = []
@@ -51,7 +51,7 @@ def update():
         y += [value[target]]
 
     model = RandomForestRegressor().fit(x, y)
-    p_save("model.p", model)
+    p_save("data/model.p", model)
 
 
 def forecast():
@@ -75,12 +75,12 @@ def forecast():
         sample = [value[n] for n in value] + [key]
         x += [sample]
 
-    model = p_load("model.p")
+    model = p_load("data/model.p")
     y = model.predict(x)
     for ts, prediction in zip(data.keys(), y):
         data[ts]["Migraine Status"] = prediction
 
-    p_save("forecast.p", data)
+    p_save("data/forecast.p", data)
     return data
 
 
